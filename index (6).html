@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEROCK PROJECT // Script Hub — fall-debug</title>
+  <style>
+    :root {
+      --bg: #06090d;
+      --bg-card: #0c121a;
+      --bg-card-hover: #101924;
+      --border: #1b2838;
+      --accent: #00f5a0;
+      --accent-2: #00d9f5;
+      --danger: #ff4757;
+      --text: #eaf4f8;
+      --muted: #8aa0b2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 245, 160, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(0, 217, 245, 0.08), transparent 35%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 9, 13, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 20px;
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 245, 160, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 245, 160, 0.3);
+      font-weight: 700;
+    }
+
+    .gh-link {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .gh-link:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(0, 245, 160, 0.2);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 28px auto 20px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 650px;
+      margin: 0 auto 18px;
+      line-height: 1.5;
+    }
+
+    .ecosystem-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .eco-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(12, 18, 26, 0.9);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #04100b;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(0, 245, 160, 0.3);
+    }
+
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: rgba(0, 245, 160, 0.45);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45), 0 0 15px rgba(0, 245, 160, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-cmd {
+      background: rgba(0, 245, 160, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(0, 245, 160, 0.35);
+    }
+
+    .badge-prot {
+      background: rgba(0, 217, 245, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(0, 217, 245, 0.35);
+    }
+
+    .badge-emg {
+      background: rgba(255, 71, 87, 0.15);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 71, 87, 0.4);
+    }
+
+    .badge-mod {
+      background: rgba(165, 94, 234, 0.16);
+      color: #c59bff;
+      border: 1px solid rgba(165, 94, 234, 0.38);
+    }
+
+    .ver {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .code-box {
+      background: #05080b;
+      border: 1px solid #162230;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.74rem;
+      color: #9be8d8;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #04100b;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      transition: 0.2s;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copy.copied {
+      background: #2ed573;
+      color: #031409;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0c1821;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(0, 245, 160, 0.25);
+      transition: transform 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <h1>AEROCK PROJECT</h1>
+        <span class="brand-tag">SPDM STYLE HUB</span>
+      </div>
+      <a class="gh-link" href="https://github.com/fall-debug" target="_blank" rel="noopener">GitHub: @fall-debug</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Roblox Script & Protection Hub</h2>
+    <p>Koleksi script rakitan 1 Solo Dev untuk keamanan player, anti-exploit, terminal command, dan optimasi mobile executor.</p>
+
+    <div class="ecosystem-pills">
+      <span class="eco-pill">AEROCK PROJECT</span>
+      <span class="eco-pill">PROJECT PROTECT7 (PP7)</span>
+      <span class="eco-pill">ROCKYLAB</span>
+      <span class="eco-pill">CORALPROTECT</span>
+      <span class="eco-pill">TERMINAL PROTECT</span>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCards('all', this)">Semua Script</button>
+      <button class="filter-btn" onclick="filterCards('command', this)">Command Terminal</button>
+      <button class="filter-btn" onclick="filterCards('protect', this)">Player Protection</button>
+      <button class="filter-btn" onclick="filterCards('modpack', this)">Mod Pack & FPS</button>
+    </div>
+  </section>
+
+  <main class="grid" id="scriptGrid">
+
+    <!-- 1. AerockCMD v1.0 -->
+    <div class="card" data-cat="command protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-cmd">ALL-IN-ONE TERMINAL</span>
+          <span class="ver">v1.0 NEW</span>
+        </div>
+        <h3>AerockCMD v1.0</h3>
+        <p>Terminal gabungan 27 perintah: Anti-Fling, Anti-Void, Anti-Attach, Panic Evac, Auto-Scan Scripter, X-Ray, Spectate, Whitelist & Blacklist.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/AerockCMD/main/AerockCMD-v1.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 2. PanicCommand v1.0 -->
+    <div class="card" data-cat="command protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-emg">EMERGENCY LOCKDOWN</span>
+          <span class="ver">v1.0 NEW</span>
+        </div>
+        <h3>PanicCommand v1.0</h3>
+        <p>Tombol darurat 1-klik (;savepos & ;panic) untuk evakuasi instan ke titik aman, Auto-Unfreeze, Anti-Sit, Velocity Reset, dan pelacak penyerang.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/PanicCommand/main/PanicCommand-v1.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 3. Terminal Protect v1 (commandterminalv1) -->
+    <div class="card" data-cat="command protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-cmd">COMMAND CONSOLE</span>
+          <span class="ver">v1.0 NEW</span>
+        </div>
+        <h3>Terminal Protect v1 (commandterminalv1)</h3>
+        <p>Konsol pertahanan Top-Docked anti ketutup keyboard HP dengan Auto-Complete, ;scan scripter, Anti-Fling, Anti-Void, dan Anti-Attach.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/commandterminalv1/main/commandterminalv1.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 4. Rocky Mod Pack v2 -->
+    <div class="card" data-cat="modpack protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-mod">ROCKYLAB HUB</span>
+          <span class="ver">v2.0</span>
+        </div>
+        <h3>Rocky Mod Pack v2</h3>
+        <p>Script hub All-in-One tabs menggabungkan Aerock Protector, PP7 Stealth, Commandrocky, Aero Fly, Casper Float, Coral FPS, dan Blacklist Player.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/Packrocky/main/RockyModPack-v2.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 5. Project Protect7 (PP7) -->
+    <div class="card" data-cat="protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-prot">PP7 SECURITY</span>
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>Project Protect7 (PP7)</h3>
+        <p>Sistem stealth MANHUNT // SHADOW dengan detektor otomatis pemain mencurigakan (Scripter Detected) dan perlindungan karakter.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/PP7PROTECT/main/PP7PROTECT.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 6. Aerock Protector -->
+    <div class="card" data-cat="protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-prot">CORE DEFENSE</span>
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>Aerock Protector</h3>
+        <p>Modul pertahanan utama Aerock Project untuk menangkal gangguan fisika, fling, dan eksploitasi jarak dekat di server publik.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/Aerockprotector/main/Aerockprotector.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 7. CoralProtect -->
+    <div class="card" data-cat="protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-prot">REEF PERIMETER</span>
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>CoralProtect</h3>
+        <p>Sistem perlindungan perimeter dan pertahanan karakter yang dioptimalkan khusus untuk mobile executor seperti Arceus X dan Delta.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/CoralProtect/main/CoralProtect.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 8. Blacklist Player Menu -->
+    <div class="card" data-cat="protect">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-prot">PLAYER TRACKER</span>
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>Blacklist Player Menu</h3>
+        <p>Menu khusus untuk menandai, memantau, dan memberi peringatan saat pemain yang masuk daftar hitam mendekat di dalam server.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/Blacklistplayer/main/Blacklistplayer.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 9. Coral FPS Booster & FPS V2 -->
+    <div class="card" data-cat="modpack">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-mod">PERFORMANCE</span>
+          <span class="ver">v3.0</span>
+        </div>
+        <h3>Coral FPS Booster</h3>
+        <p>Pengoptimal frame rate untuk mengurangi lag, memangkas efek partikel berat, dan menjaga suhu HP tetap stabil saat bermain.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/CoralFpsBooster/main/CoralFpsBooster.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+    <!-- 10. Shiftlock Custom (SL) -->
+    <div class="card" data-cat="modpack">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-mod">MOBILE UTILITY</span>
+          <span class="ver">v1.0</span>
+        </div>
+        <h3>Shiftlock Custom (SL)</h3>
+        <p>Tombol Shiftlock melayang khusus layar sentuh untuk mempermudah kontrol kamera di game obby maupun combat mobile.</p>
+        <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/fall-debug/SL/main/SL.lua"))()</div>
+      </div>
+      <button class="btn-copy" onclick="copyLoadstring(this)">Copy Loadstring</button>
+    </div>
+
+  </main>
+
+  <div id="toast">Loadstring berhasil disalin!</div>
+
+  <footer>
+    Built by 1 Solo Dev (@fall-debug) — AEROCK PROJECT // PP7 // ROCKYLAB // CORALPROTECT // TERMINAL PROTECT
+  </footer>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyLoadstring(btn) {
+      const codeBox = btn.parentElement.querySelector('.code-box');
+      const text = codeBox.textContent.trim();
+
+      const onSuccess = () => {
+        const oldText = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        showToast('Loadstring berhasil disalin ke clipboard!');
+        setTimeout(() => {
+          btn.textContent = oldText;
+          btn.classList.remove('copied');
+        }, 1600);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+          if (fallbackCopy(text)) onSuccess();
+          else showToast('Gagal auto-copy, tahan teks kode di atas untuk salin manual.');
+        });
+      } else {
+        if (fallbackCopy(text)) onSuccess();
+        else showToast('Gagal auto-copy, tahan teks kode di atas untuk salin manual.');
+      }
+    }
+
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        const cats = card.getAttribute('data-cat') || '';
+        if (category === 'all' || cats.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
